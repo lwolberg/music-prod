@@ -82,6 +82,7 @@ Run `lyrics.py` on the recording. It separates the voice from the piano, transcr
 - **Lionel's words win.** If they paste or upload the lyrics, use those and skip transcription.
 - **Fix only what is certain:** punctuation, line breaks, spelling variants. Never invent a line to fill a gap. Write `[?]` where nothing usable was heard.
 - **Reading the doubts:** the first reading comes from the separated voice and the second from the full mix. Pick by sense and by how the same line reads elsewhere in the song. `(nothing)` means one pass missed the words, and often the other is right. `(looped)` means the model got stuck repeating itself, so ignore that reading.
+- **Hear doubtful spots again:** cut a few overlapping clips of 7 to 12 seconds around each doubt that matters (`ffmpeg -ss START -t 10 -i file clip.wav`) and run `lyrics.py` on them. Short clips often recover lines the first run missed. Go with the reading most clips agree on, and leave it as a doubt if they split.
 - **Negations:** check every "don't", "not" and "never" against the title, the talk and the same line elsewhere. A dropped one reverses the meaning, so flag it even when both passes agree.
 - **Meaning first:** put a doubt that changes the song's meaning at the top of the list, such as "free" or "afraid" in a last line.
 - **Repeats:** if a line returns and one version is clearer, use it to resolve the other, and list it as a doubt.
@@ -139,7 +140,7 @@ Both need Python with numpy, plus ffmpeg. Save each block to a file outside any 
 
 ### lyrics.py
 
-First run `pip install sherpa-onnx`. Then `python3 lyrics.py "<file>" [language] [model]`. The model is `turbo` by default (about 560 MB to download) or `large-v3` (about 1.1 GB). Models come from GitHub on the first run. On four CPU cores, `turbo` took 1 min 48 s for a 2-minute song, so run it in the background. `large-v3` got through less than half of that song in 6 minutes. Use it only on a short excerpt that `turbo` can't settle.
+First run `pip install sherpa-onnx`. Then `python3 lyrics.py "<file>" [language] [model]`. The model is `turbo` by default (about 560 MB to download) or `large-v3` (about 1.1 GB). Models come from GitHub on the first run. On four CPU cores, `turbo` took 2 to 3 minutes for a 2-minute song, so run it in the background. `large-v3` took about 9 minutes and settled none of the doubts, so it is rarely worth it.
 
 ```python
 import difflib, os, re, subprocess, sys, urllib.request
