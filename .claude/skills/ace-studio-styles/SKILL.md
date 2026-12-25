@@ -11,13 +11,21 @@ The standing goal: performances that are 100% human. Results should sound like r
 
 ## Steps
 
-1. **Read the talk first.** Pull out the feeling, how it should change through the song, sounds they named, and anything they don't want. Their words decide the direction. The recording only supplies facts.
-2. **Analyze the recording** with `analyze.py`, and get the words with `lyrics.py` (see "Lyrics"). Run both at once. If there is no file, or it can't be read, work from the talk and say so.
-3. **Check for changes** (see "Keeping current").
-4. **Pick the tool and Consistency** (see "Which tool").
-5. **Write the Styles text**, check it against the rules, and answer in the output format.
+**First reply: the lyrics**
 
-Ask a question only when the answer would change the text and neither the talk nor the recording settles it. Ask one at most. Otherwise choose, and name the assumption in one line.
+1. **Read the talk first.** Pull out the feeling, how it should change through the song, sounds they named, and anything they don't want. Their words decide the direction. The recording only supplies facts.
+2. **Analyze the recording** with `analyze.py`, and get the words with `lyrics.py` (see "Lyrics"). Run both at once.
+3. **Show Lionel the lyrics and doubts, then stop and wait.** Lionel chose to confirm the lyrics before any Styles text is written.
+
+**Second reply, once Lionel confirms or corrects them: the Styles text**
+
+4. **Check for changes** (see "Keeping current").
+5. **Pick the tool and Consistency** (see "Which tool").
+6. **Write the Styles text**, check it against the rules, and answer in the output format.
+
+Go straight to the second reply when Lionel supplied the lyrics, when the song is instrumental, or when they say to skip the check. If there is no file, or it can't be read, work from the talk and say so.
+
+Ask any other question only when the answer would change the text and neither the talk nor the recording settles it. Ask one at most, in the first reply. Otherwise choose, and name the assumption in one line.
 
 ## Which tool
 
@@ -44,7 +52,7 @@ Consistency is a relative control, shown as a slider in ACE's docs and as three 
 
 **Order:**
 1. Genre and form, specific: "intimate piano ballad", not "ballad"
-2. Voice: register and manner. Use Lionel's own description of their voice. If you don't have one, describe manner only ("close, conversational lead vocal") and never infer gender from the recording.
+2. Voice: manner only ("close, conversational lead vocal"). Lionel chose to leave out gender and range, so don't name either unless they ask for it in the talk.
 3. Instruments, named exactly: "felted upright piano", "brushed snare", "bowed double bass". Three or four in total, or the sections of a larger ensemble ("full orchestra: low strings, horns, timpani") when the talk asks for one.
 4. Feeling, one or two words, plus how it moves: "hushed verses, fuller last chorus"
 5. Room and production: one or two phrases
@@ -76,20 +84,16 @@ The instruments in this table apply only when the talk allows added instruments.
 
 ## Lyrics
 
-Run `lyrics.py` on the recording. It separates the voice from the piano, transcribes it twice (voice alone, then the full mix), and prints `unsure` wherever the two disagree.
+Lionel's songs are in English. Run `lyrics.py` on the recording. It separates the voice from the piano, then two English speech models each hear the separated voice and the full mix. That gives four readings of each passage.
 
-- **Language:** pass the code (`en`, `he`) when the talk or title makes it clear. Otherwise leave it empty to detect it. The default `turbo` model covers many languages.
 - **Lionel's words win.** If they paste or upload the lyrics, use those and skip transcription.
-- **Fix only what is certain:** punctuation, line breaks, spelling variants. Never invent a line to fill a gap. Write `[?]` where nothing usable was heard.
-- **Reading the doubts:** the first reading comes from the separated voice and the second from the full mix. Pick by sense and by how the same line reads elsewhere in the song. `(nothing)` means one pass missed the words, and often the other is right. `(looped)` means the model got stuck repeating itself, so ignore that reading.
-- **Hear doubtful spots again:** cut a few overlapping clips of 7 to 12 seconds around each doubt that matters (`ffmpeg -ss START -t 10 -i file clip.wav`) and run `lyrics.py` on them. Short clips often recover lines the first run missed. Go with the reading most clips agree on, and leave it as a doubt if they split.
-- **Negations:** check every "don't", "not" and "never" against the title, the talk and the same line elsewhere. A dropped one reverses the meaning, so flag it even when both passes agree.
-- **Meaning first:** put a doubt that changes the song's meaning at the top of the list, such as "free" or "afraid" in a last line.
-- **Repeats:** if a line returns and one version is clearer, use it to resolve the other, and list it as a doubt.
-- **False words:** speech models can invent stock phrases ("thank you", "you") over silence or piano. Drop a phrase like that when it stands alone at the start or end, and say so.
+- **Build one text from the four readings.** Trust words that most readings share. `A` on the voice is usually the strongest. Then use sense and the same line elsewhere in the song. A full-mix reading may drop lines or drift into nonsense, so ignore it when it does, but it sometimes catches a line the others miss.
+- **Never invent a line** to fill a gap. Write `[?]` where nothing usable was heard. Fix punctuation, line breaks and spelling freely.
+- **Hear unclear spots again:** for a doubt that matters, cut a few overlapping clips of 10 to 12 seconds around it (`ffmpeg -ss START -t 12 -i file clip.wav`) and run `lyrics.py` on them.
+- **Negations:** check every "don't", "not" and "never" against the title, the talk and the same line elsewhere. A dropped one reverses the meaning, so list it as a doubt even when the readings agree.
+- **False words:** speech models can invent phrases over silence or piano ("thank you"), or repeat one phrase many times. Discard those.
 - **Lay out for singing:** one sung phrase per line, a blank line between sections, and plain tags such as `[Verse 1]`, `[Chorus]`, `[Bridge]`, `[Outro]`. Decide the sections from repeated lines and pauses. Write a repeated chorus out in full each time. Put `[Instrumental Break]` where the piano plays alone for a long stretch.
 - **Styles and Lyrics must agree:** don't tag a section with an instrument that Styles leaves out.
-- **Doubts:** list each doubtful line with its time and both readings. Don't hold back the Styles text while waiting for answers. Agreement between the two passes is no proof, so ask Lionel to read the words through once.
 
 If transcription can't run (no network for the model download, or no ffmpeg), say so in one line. Lionel can paste the lyrics that the Enhancer fills in, and you correct those.
 
@@ -103,13 +107,21 @@ If transcription can't run (no network for the model download, or no ffmpeg), sa
 
 ## Output format
 
+### First reply
+
+**Lyrics** in a code block, laid out with section tags.
+
+**Please check:** the doubtful lines, each with its time and the likely readings. Put doubts that change the meaning first, such as "free" or "afraid" in a last line. Ask Lionel to read the whole text once as well, because the models can agree on a wrong word.
+
+End there. Don't include or preview the Styles text.
+
+### Second reply
+
 **Styles** in a code block, ready to paste.
 
-**Lyrics** in a second code block, ready to paste.
+**Lyrics** in a second code block with Lionel's corrections, ready to paste.
 
 **Length:** one line with the combined character count, out of 4,096. Count it with code.
-
-**Check these words:** the doubtful lines, each with its time and both readings. Leave this out if there are none.
 
 **Tool and Consistency:** one line.
 
@@ -140,26 +152,32 @@ Both need Python with numpy, plus ffmpeg. Save each block to a file outside any 
 
 ### lyrics.py
 
-First run `pip install sherpa-onnx`. Then `python3 lyrics.py "<file>" [language] [model]`. The model is `turbo` by default (about 560 MB to download) or `large-v3` (about 1.1 GB). Models come from GitHub on the first run. On four CPU cores, `turbo` took 2 to 3 minutes for a 2-minute song, so run it in the background. `large-v3` took about 9 minutes and settled none of the doubts, so it is rarely worth it.
+First run `pip install sherpa-onnx`. Then `python3 lyrics.py "<file>"`. The first run downloads about 1.1 GB of models from GitHub. After that, a 2-minute song takes about 2 minutes on four CPU cores, so run it in the background.
 
 ```python
-import difflib, os, re, subprocess, sys, urllib.request
+import os, subprocess, sys
 import numpy as np
 import sherpa_onnx as so
 
-path, lang = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else ""
-size = sys.argv[3] if len(sys.argv) > 3 else "turbo"
+path = sys.argv[1]
 home = os.environ.get("ACE_MODELS", os.path.expanduser("~/.cache/ace-lyrics"))
 base = "https://github.com/k2-fsa/sherpa-onnx/releases/download"
 os.makedirs(home, exist_ok=True)
 sep = f"{home}/UVR-MDX-NET-Voc_FT.onnx"
+def fetch(url, dest):
+    subprocess.run(["curl", "-fsSL", "--retry", "5", "--retry-all-errors", "-C", "-", "-o", dest + ".part", url], check=True)
+    os.rename(dest + ".part", dest)
+
 if not os.path.exists(sep):
-    urllib.request.urlretrieve(f"{base}/source-separation-models/UVR-MDX-NET-Voc_FT.onnx", sep + ".part")
-    os.rename(sep + ".part", sep)
-asr = f"{home}/sherpa-onnx-whisper-{size}"
-if not os.path.exists(f"{asr}/{size}-tokens.txt"):
-    subprocess.run(f"curl -fsSL {base}/asr-models/sherpa-onnx-whisper-{size}.tar.bz2 | tar xj -C '{home}'",
-                   shell=True, check=True)
+    fetch(f"{base}/source-separation-models/UVR-MDX-NET-Voc_FT.onnx", sep)
+para = f"{home}/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8"
+whis = f"{home}/sherpa-onnx-whisper-distil-large-v3.5"
+for folder in (para, whis):
+    if not os.path.exists(folder + "/.done"):
+        fetch(f"{base}/asr-models/{os.path.basename(folder)}.tar.bz2", folder + ".tar.bz2")
+        subprocess.run(["tar", "xjf", folder + ".tar.bz2", "-C", home], check=True)
+        os.remove(folder + ".tar.bz2")
+        open(folder + "/.done", "w").close()
 
 def ffmpeg(args, data=None):
     out = subprocess.run(["ffmpeg", "-v", "error", *args, "-f", "f32le", "-"],
@@ -206,25 +224,23 @@ for a, b in phrases:
     else:
         chunks.append([a, b])
 
-rec = so.OfflineRecognizer.from_whisper(encoder=f"{asr}/{size}-encoder.int8.onnx",
-    decoder=f"{asr}/{size}-decoder.int8.onnx", tokens=f"{asr}/{size}-tokens.txt",
-    language=lang, num_threads=cpu)
+models = {
+    "A": so.OfflineRecognizer.from_transducer(encoder=para + "/encoder.int8.onnx",
+        decoder=para + "/decoder.int8.onnx", joiner=para + "/joiner.int8.onnx",
+        tokens=para + "/tokens.txt", num_threads=cpu, model_type="nemo_transducer"),
+    "B": so.OfflineRecognizer.from_whisper(encoder=whis + "/distil-large-v3.5-encoder.int8.onnx",
+        decoder=whis + "/distil-large-v3.5-decoder.int8.onnx",
+        tokens=whis + "/distil-large-v3.5-tokens.txt", language="en", num_threads=cpu)}
 
-def hear(sig, a, b):
-    s = rec.create_stream()
-    s.accept_waveform(16000, sig[max(0, a * hop - 3200):b * hop + 3200])
-    rec.decode_stream(s)
-    text = " ".join(s.result.text.replace("♪", "").split())
-    return re.sub(r"\b(.{2,60}?)(?:[ ,.]+\1){3,}\b", r"\1 (looped)", text, flags=re.I)
-
-norm = lambda t: re.sub(r"[^\w\s]", "", t.lower()).split()
+stamp = lambda i: f"{i // 1200}:{i / 20 % 60:04.1f}"
 for a, b in chunks:
-    one, two = hear(voice, a, b), hear(full, a, b)
-    print(f"[{a / 20 // 60:.0f}:{a / 20 % 60:04.1f} to {b / 20 // 60:.0f}:{b / 20 % 60:04.1f}] {one}")
-    w1, w2 = norm(one), norm(two)
-    for op, i, j, k, l in difflib.SequenceMatcher(None, w1, w2, autojunk=False).get_opcodes():
-        if op != "equal":
-            print(f"    unsure: {' '.join(w1[i:j]) or '(nothing)'} / {' '.join(w2[k:l]) or '(nothing)'}")
+    print(f"[{stamp(a)} to {stamp(b)}]")
+    for name, rec in models.items():
+        for source, sig in (("voice", voice), ("mix", full)):
+            s = rec.create_stream()
+            s.accept_waveform(16000, sig[max(0, a * hop - 3200):b * hop + 3200])
+            rec.decode_stream(s)
+            print(f"  {name} {source}: {s.result.text.strip() or '(nothing)'}")
 if not chunks:
     print("No singing found.")
 ```
