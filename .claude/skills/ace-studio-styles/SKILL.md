@@ -1,6 +1,6 @@
 ---
 name: "ace-studio-styles"
-description: "Use when Lionel uploads a song recording (voice with piano) or describes how a song should feel, and wants the Styles text for ACE Studio Music Enhancer or Add a Layer."
+description: "Use when Lionel uploads a song recording (voice with piano) or describes how a song should feel, and wants the Styles text and lyrics for ACE Studio Music Enhancer or Add a Layer."
 ---
 
 # ACE Studio Styles writer
