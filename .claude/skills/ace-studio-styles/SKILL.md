@@ -17,20 +17,18 @@ Ask with a tappable question: `AskUserQuestion`, or a decision card in a project
 
 | Option | Pro | Con |
 |---|---|---|
-| I'll paste the lyrics (recommended) | Exact words, and the Styles text comes in the next reply | You need the text to hand |
-| Pull them from the recording | Nothing to type | Takes a few minutes, some words will be wrong, and you check them before Styles is written |
-| Styles only, no lyrics | Fastest | ACE guesses the words itself, so you correct them in its Lyrics box |
+| I have them, I'll paste them (recommended) | Exact words, and the Styles text comes in the next reply | You need the text to hand |
+| I don't have them, transcribe the recording | Nothing to type | Takes several minutes, and you correct doubtful words before Styles is written |
 
 Lionel can also paste the lyrics straight into the answer. If they pick the first option without pasting, ask them to paste and wait. Don't start `lyrics.py` while waiting. If there is one other thing you must know (see the end of this section), ask it in the same message.
 
 **2. Read the talk.** Pull out the feeling, how it should change through the song, sounds they named, and anything they don't want. Their words decide the direction. The recording only supplies facts.
 
-**3. Analyze the recording** with `analyze.py`. It takes seconds, so run it whichever option they pick. If there is no file, or it can't be read, work from the talk and say so.
+**3. Analyze the recording** with `analyze.py`. It takes seconds, so run it whether or not the lyrics are to hand. If there is no file, or it can't be read, work from the talk and say so.
 
 **4. Get the words.**
 - Lyrics supplied: use them as written and go on to step 5.
-- From the recording: run `lyrics.py` (see "Lyrics"), show the lyrics and doubts, then stop and wait for Lionel's corrections.
-- Styles only: go on to step 5.
+- Not available: run `lyrics.py` (see "Lyrics"), show the lyrics and doubts, then stop and wait for Lionel's corrections.
 
 **5. Write the Styles text.** Check for changes (see "Keeping current"), pick the tool and Consistency (see "Which tool"), write the text, check it against the rules, and answer in the output format.
 
@@ -61,7 +59,7 @@ Consistency is a relative control, shown as a slider in ACE's docs and as three 
 
 **Order:**
 1. Genre and form, specific: "intimate piano ballad", not "ballad"
-2. Voice: manner only ("close, conversational lead vocal"). Lionel chose to leave out gender and range, so don't name either unless they ask for it in the talk.
+2. Voice: manner only ("close, conversational lead vocal"). Lionel chose to leave out gender and range, so don't name either unless the talk describes the voice that way.
 3. Instruments, named exactly: "felted upright piano", "brushed snare", "bowed double bass". Three or four in total, or the sections of a larger ensemble ("full orchestra: low strings, horns, timpani") when the talk asks for one.
 4. Feeling, one or two words, plus how it moves: "hushed verses, fuller last chorus"
 5. Room and production: one or two phrases
@@ -99,7 +97,7 @@ Lionel's songs are in English. Run `lyrics.py` on the recording. It separates th
 
 - **Build one text from the four readings.** Trust words that most readings share. `A` on the voice is usually the strongest. Then use sense and the same line elsewhere in the song. A full-mix reading may drop lines or drift into nonsense, so ignore it when it does, but it sometimes catches a line the others miss.
 - **Never invent a line** to fill a gap. Write `[?]` where nothing usable was heard. Fix punctuation, line breaks and spelling freely.
-- **Hear unclear spots again:** for a doubt that matters, cut a few overlapping clips of 10 to 12 seconds around it (`ffmpeg -ss START -t 12 -i file clip.wav`) and run `lyrics.py` on them.
+- **Hear unclear spots again:** for a doubt that matters, cut a few overlapping clips of 10 to 12 seconds around it (`ffmpeg -ss START -t 12 -i file clip.wav`) and run `lyrics.py` on them. Join several clips into one file to save time. Do the same for a long gap or stray "um" and "yeah" before you call it instrumental, because quiet singing can be missed.
 - **Negations:** check every "don't", "not" and "never" against the title, the talk and the same line elsewhere. A dropped one reverses the meaning, so list it as a doubt even when the readings agree.
 - **False words:** speech models can invent phrases over silence or piano ("thank you"), or repeat one phrase many times. Discard those.
 - **Lay out for singing:** one sung phrase per line, a blank line between sections, and plain tags such as `[Verse 1]`, `[Chorus]`, `[Bridge]`, `[Outro]`. Decide the sections from repeated lines and pauses. Write a repeated chorus out in full each time. Put `[Instrumental Break]` where the piano plays alone for a long stretch.
@@ -129,7 +127,7 @@ End there. Don't include or preview the Styles text.
 
 **Styles** in a code block, ready to paste.
 
-**Lyrics** in a second code block, with any corrections from Lionel, ready to paste. For Styles only, leave this out and remind them to correct the words in ACE's Lyrics box.
+**Lyrics** in a second code block, with any corrections from Lionel, ready to paste.
 
 **Length:** one line with the combined character count, out of 4,096. Count it with code.
 
@@ -162,7 +160,7 @@ Both need Python with numpy, plus ffmpeg. Save each block to a file outside any 
 
 ### lyrics.py
 
-First run `pip install sherpa-onnx`. Then `python3 lyrics.py "<file>"`. The first run downloads about 1.1 GB of models from GitHub. After that, a 2-minute song takes about 2 minutes on four CPU cores, so run it in the background.
+First run `pip install sherpa-onnx`. Then `python3 lyrics.py "<file>"`. The first run downloads about 1.1 GB of models from GitHub. After that, allow 1 to 2 minutes for each minute of song on four CPU cores, and run it in the background. Run one copy at a time, because two at once can run out of memory.
 
 ```python
 import os, subprocess, sys
