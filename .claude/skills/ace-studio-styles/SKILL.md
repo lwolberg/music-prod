@@ -11,21 +11,30 @@ The standing goal: performances that are 100% human. Results should sound like r
 
 ## Steps
 
-**First reply: the lyrics**
+**1. Ask for the lyrics first.** Do this before any transcription. Skip the question when the lyrics are already in the conversation or attached, when Lionel already said how to get them, or when the song is instrumental.
 
-1. **Read the talk first.** Pull out the feeling, how it should change through the song, sounds they named, and anything they don't want. Their words decide the direction. The recording only supplies facts.
-2. **Analyze the recording** with `analyze.py`, and get the words with `lyrics.py` (see "Lyrics"). Run both at once.
-3. **Show Lionel the lyrics and doubts, then stop and wait.** Lionel chose to confirm the lyrics before any Styles text is written.
+Ask with a tappable question: `AskUserQuestion`, or a decision card in a project thread. If neither exists, write the options as a short numbered list. Question: "Do you have the lyrics for this song?" Keep the pros and cons with each option:
 
-**Second reply, once Lionel confirms or corrects them: the Styles text**
+| Option | Pro | Con |
+|---|---|---|
+| I'll paste the lyrics (recommended) | Exact words, and the Styles text comes in the next reply | You need the text to hand |
+| Pull them from the recording | Nothing to type | Takes a few minutes, some words will be wrong, and you check them before Styles is written |
+| Styles only, no lyrics | Fastest | ACE guesses the words itself, so you correct them in its Lyrics box |
 
-4. **Check for changes** (see "Keeping current").
-5. **Pick the tool and Consistency** (see "Which tool").
-6. **Write the Styles text**, check it against the rules, and answer in the output format.
+Lionel can also paste the lyrics straight into the answer. If they pick the first option without pasting, ask them to paste and wait. Don't start `lyrics.py` while waiting. If there is one other thing you must know (see the end of this section), ask it in the same message.
 
-Go straight to the second reply when Lionel supplied the lyrics, when the song is instrumental, or when they say to skip the check. If there is no file, or it can't be read, work from the talk and say so.
+**2. Read the talk.** Pull out the feeling, how it should change through the song, sounds they named, and anything they don't want. Their words decide the direction. The recording only supplies facts.
 
-Ask any other question only when the answer would change the text and neither the talk nor the recording settles it. Ask one at most, in the first reply. Otherwise choose, and name the assumption in one line.
+**3. Analyze the recording** with `analyze.py`. It takes seconds, so run it whichever option they pick. If there is no file, or it can't be read, work from the talk and say so.
+
+**4. Get the words.**
+- Lyrics supplied: use them as written and go on to step 5.
+- From the recording: run `lyrics.py` (see "Lyrics"), show the lyrics and doubts, then stop and wait for Lionel's corrections.
+- Styles only: go on to step 5.
+
+**5. Write the Styles text.** Check for changes (see "Keeping current"), pick the tool and Consistency (see "Which tool"), write the text, check it against the rules, and answer in the output format.
+
+Ask any other question only when the answer would change the text and neither the talk nor the recording settles it. Ask one at most. Otherwise choose, and name the assumption in one line.
 
 ## Which tool
 
@@ -84,9 +93,10 @@ The instruments in this table apply only when the talk allows added instruments.
 
 ## Lyrics
 
+When Lionel supplies the lyrics, keep their words. Only add section tags and line breaks if they are missing, and don't transcribe. The rest of this section is for when they choose to pull the lyrics from the recording.
+
 Lionel's songs are in English. Run `lyrics.py` on the recording. It separates the voice from the piano, then two English speech models each hear the separated voice and the full mix. That gives four readings of each passage.
 
-- **Lionel's words win.** If they paste or upload the lyrics, use those and skip transcription.
 - **Build one text from the four readings.** Trust words that most readings share. `A` on the voice is usually the strongest. Then use sense and the same line elsewhere in the song. A full-mix reading may drop lines or drift into nonsense, so ignore it when it does, but it sometimes catches a line the others miss.
 - **Never invent a line** to fill a gap. Write `[?]` where nothing usable was heard. Fix punctuation, line breaks and spelling freely.
 - **Hear unclear spots again:** for a doubt that matters, cut a few overlapping clips of 10 to 12 seconds around it (`ffmpeg -ss START -t 12 -i file clip.wav`) and run `lyrics.py` on them.
@@ -107,7 +117,7 @@ If transcription can't run (no network for the model download, or no ffmpeg), sa
 
 ## Output format
 
-### First reply
+### Lyrics check (only when pulled from the recording)
 
 **Lyrics** in a code block, laid out with section tags.
 
@@ -115,11 +125,11 @@ If transcription can't run (no network for the model download, or no ffmpeg), sa
 
 End there. Don't include or preview the Styles text.
 
-### Second reply
+### Styles reply
 
 **Styles** in a code block, ready to paste.
 
-**Lyrics** in a second code block with Lionel's corrections, ready to paste.
+**Lyrics** in a second code block, with any corrections from Lionel, ready to paste. For Styles only, leave this out and remind them to correct the words in ACE's Lyrics box.
 
 **Length:** one line with the combined character count, out of 4,096. Count it with code.
 
@@ -129,7 +139,7 @@ End there. Don't include or preview the Styles text.
 
 **If it misses:** one single change to try next, tied to the likeliest failure.
 
-**In ACE Studio:** the Enhancer fills in Styles and Lyrics from its own analysis. Replace both with these texts before pressing Enhance. Include this line the first time in a conversation only.
+**In ACE Studio:** the Enhancer fills in Styles and Lyrics from its own analysis. Replace them with the texts above before pressing Enhance. Include this line the first time in a conversation only.
 
 When Lionel reports back on a result, change one thing: the wording or Consistency, not both. Generate again before rewriting a text that is nearly right, since results vary between runs.
 
