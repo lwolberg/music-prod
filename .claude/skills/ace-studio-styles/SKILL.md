@@ -53,7 +53,7 @@ Consistency is a relative control, shown as a slider in ACE's docs and as three 
 
 **Default scope:** follow the talk. If it doesn't mention added instruments, describe voice, piano, room and mix only.
 
-**Length:** keep Styles under 500 characters, and Styles and Lyrics together under 4,096. Lionel hit a limit in the Styles box with a 1,020-character text on 26 December 2026. The exact number isn't known, so use the real one if they report it. Aim for 250 to 450 characters: ACE's own example descriptions have a median near 350. If the two together run over, shorten Styles first and never drop sung lines without saying so.
+**Length:** keep Styles under 750 characters, and Styles and Lyrics together under 4,096. 750 is a trial limit Lionel set on 27 December 2026, after a 1,020-character text was too long for the Styles box. If the box cuts or refuses a text, ask how many characters it kept and use that number. Put what matters most first, so a cut costs least. ACE's own example descriptions have a median near 350, so use the extra room only for detail that changes the sound. If the two together run over, shorten Styles first and never drop sung lines without saying so.
 
 **Form:** one or two concrete English sentences, or comma-separated phrases. Both work.
 
@@ -129,7 +129,7 @@ End there. Don't include or preview the Styles text.
 
 **Lyrics** in a second code block, with any corrections from Lionel, ready to paste.
 
-**Length:** one line with the Styles count, out of 500, and the combined count, out of 4,096. Count them with code.
+**Length:** one line with the Styles count, out of 750, and the combined count, out of 4,096. Count them with code.
 
 **Tool and Consistency:** one line.
 
